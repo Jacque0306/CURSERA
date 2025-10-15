@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💄 Inventario de Maquillaje - CRUD</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Sistema de Login -->
+  <div id="login-container" class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <i class="fas fa-palette"></i>
+        <h1>💄 Inventario de Maquillaje</h1>
+        <p>Sistema de Gestión CRUD</p>
+      </div>
+      
+      <form id="login-form" class="login-form">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="username" placeholder="Usuario" required>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Contraseña" required>
+        </div>
+        
+        <button type="submit" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i>
+          Iniciar Sesión
+        </button>
+      </form>
+      
+      <div class="user-info">
+        <h3>👥 Usuarios de Prueba:</h3>
+        <div class="user-cards">
+          <div class="user-card admin">
+            <strong>👑 Administrador</strong><br>
+            Usuario: admin<br>
+            Contraseña: admin123
+          </div>
+          <div class="user-card manager">
+            <strong>👔 Gerente</strong><br>
+            Usuario: gerente<br>
+            Contraseña: gerente123
+          </div>
+          <div class="user-card supervisor">
+            <strong>👁️ Supervisor</strong><br>
+            Usuario: supervisor<br>
+            Contraseña: super123
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sistema Principal -->
+  <div id="main-container" class="main-container hidden">
+    <!-- Header -->
+    <header class="main-header">
+      <div class="header-content">
+        <div class="header-left">
+          <i class="fas fa-palette"></i>
+          <h1>💄 Inventario de Maquillaje</h1>
+        </div>
+        <div class="header-right">
+          <span class="user-welcome" id="user-welcome"></span>
+          <button id="logout-btn" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navegación por Roles -->
+    <nav class="role-nav" id="role-nav">
+      <!-- Se llenará dinámicamente según el rol -->
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      <!-- Sección de Formulario (Solo Admin y Supervisor) -->
+      <section id="form-section" class="form-section">
+        <div class="section-header">
+          <i class="fas fa-plus-circle"></i>
+          <h2 id="form-title">Agregar Producto</h2>
+        </div>
+        
+        <form id="product-form" class="product-form">
+          <input type="hidden" id="editIndex">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">
+                <i class="fas fa-tag"></i>
+                Nombre del Producto
+              </label>
+              <input type="text" id="nombre" placeholder="Ej: Base de Maquillaje" required>
+              <span class="error-message" id="nombre-error"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="marca">
+                <i class="fas fa-star"></i>
+                Marca
+              </label>
+              <input type="text" id="marca" placeholder="Ej: MAC, Maybelline" required>
+              <span class="error-message" id="marca-error"></span>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="precio">
+                <i class="fas fa-dollar-sign"></i>
+                Precio
+              </label>
+              <input type="number" id="precio" step="0.01" min="0" placeholder="0.00" required>
+              <span class="error-message" id="precio-error"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="stock">
+                <i class="fas fa-boxes"></i>
+                Stock
+              </label>
+              <input type="number" id="stock" min="0" placeholder="0" required>
+              <span class="error-message" id="stock-error"></span>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="categoria">
+                <i class="fas fa-layer-group"></i>
+                Categoría
+              </label>
+              <select id="categoria" required>
+                <option value="">Seleccionar categoría</option>
+                <option value="Base">Base de Maquillaje</option>
+                <option value="Labial">Labial</option>
+                <option value="Sombras">Sombras de Ojos</option>
+                <option value="Rímel">Rímel</option>
+                <option value="Delineador">Delineador</option>
+                <option value="Rubor">Rubor</option>
+                <option value="Polvo">Polvo Compacto</option>
+                <option value="Primer">Primer</option>
+                <option value="Corrector">Corrector</option>
+                <option value="Iluminador">Iluminador</option>
+                <option value="Contorno">Contorno</option>
+                <option value="Cejas">Productos para Cejas</option>
+                <option value="Brochas">Brochas y Pinceles</option>
+                <option value="Otros">Otros</option>
+              </select>
+              <span class="error-message" id="categoria-error"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="color">
+                <i class="fas fa-palette"></i>
+                Color/Tono
+              </label>
+              <input type="text" id="color" placeholder="Ej: Nude, Rojo, Marrón" required>
+              <span class="error-message" id="color-error"></span>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i>
+              <span id="submit-text">Guardar Producto</span>
+            </button>
+            <button type="button" id="cancel-edit" class="btn btn-secondary hidden">
+              <i class="fas fa-times"></i>
+              Cancelar Edición
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Sección de Lista -->
+      <section id="list-section" class="list-section">
+        <div class="section-header">
+          <i class="fas fa-list"></i>
+          <h2>Inventario de Productos</h2>
+          <div class="list-controls">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="search-input" placeholder="Buscar productos...">
+            </div>
+            <select id="filter-category" class="filter-select">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th><i class="fas fa-hashtag"></i> #</th>
+                <th><i class="fas fa-tag"></i> Producto</th>
+                <th><i class="fas fa-star"></i> Marca</th>
+                <th><i class="fas fa-dollar-sign"></i> Precio</th>
+                <th><i class="fas fa-boxes"></i> Stock</th>
+                <th><i class="fas fa-layer-group"></i> Categoría</th>
+                <th><i class="fas fa-palette"></i> Color</th>
+                <th><i class="fas fa-cogs"></i> Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="product-list">
+              <!-- Productos se cargarán aquí -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="stats-container">
+          <div class="stat-card">
+            <i class="fas fa-boxes"></i>
+            <span class="stat-number" id="total-products">0</span>
+            <span class="stat-label">Total Productos</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-dollar-sign"></i>
+            <span class="stat-number" id="total-value">$0</span>
+            <span class="stat-label">Valor Total</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="stat-number" id="low-stock">0</span>
+            <span class="stat-label">Stock Bajo</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fas fa-user"></i> Información del Desarrollador</h3>
+          <p><strong>Nombre:</strong> Ortiz Garcia Jacqueline</p>
+          <p><strong>Teléfono:</strong> 5548175874</p>
+          <p><strong>Escuela:</strong> Tecnológico de Estudios Superiores Huixquilucan</p>
+        </div>
+        <div class="footer-section">
+          <h3><i class="fas fa-info-circle"></i> Sistema CRUD</h3>
+          <p>Sistema de inventario de maquillaje con gestión por roles</p>
+          <p>Desarrollado con HTML5, CSS3 y JavaScript</p>
+        </div>
+        <div class="footer-section">
+          <h3><i class="fas fa-shield-alt"></i> Permisos por Rol</h3>
+          <p><strong>👑 Admin:</strong> Altas y Modificaciones</p>
+          <p><strong>👔 Gerente:</strong> Consultas y Eliminaciones</p>
+          <p><strong>👁️ Supervisor:</strong> Visualizaciones y Actualizaciones</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Sistema de Inventario de Maquillaje - Todos los derechos reservados</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Alertas de Cookies -->
+  <div id="cookie-alerts" class="cookie-alerts">
+    <!-- Se generarán dinámicamente -->
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
